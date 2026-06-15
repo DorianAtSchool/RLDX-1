@@ -165,8 +165,9 @@ class PolicyServer:
                 print(f"Error in server: {e}")
                 import traceback
 
-                print(traceback.format_exc())
-                self.socket.send(MsgSerializer.to_bytes({"error": str(e)}))
+                tb = traceback.format_exc()
+                print(tb)
+                self.socket.send(MsgSerializer.to_bytes({"error": f"{e}\n{tb}"}))
 
     @staticmethod
     def start_server(policy: BasePolicy, port: int, api_token: str = None):

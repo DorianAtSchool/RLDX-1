@@ -292,6 +292,11 @@ def build_image_transformations_albumentations(
         ``(train_transform, eval_transform)`` — both are albumentations
         composes that take ``image=np.ndarray`` kwargs and return dicts.
     """
+    if image_max_area is None:
+        image_max_area = 65536
+    if image_resize_m is None:
+        image_resize_m = 32
+
     train_list: list = [
         AspectAreaResizeAndCrop(
             max_area=image_max_area, m=image_resize_m, interpolation=cv2.INTER_AREA
